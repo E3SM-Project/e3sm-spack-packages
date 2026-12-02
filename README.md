@@ -29,7 +29,7 @@ E3SM delta. Each is deleted here once the pinned `builtin` release provides it.
 | `e3sm-scorpio` | versions 1.8.2–2.0.4; lowercase Fortran modules with `cce` | [spack-packages#6571](https://github.com/spack/spack-packages/pull/6571) |
 | `esmf` | drops the run-time `python`/`py-pyyaml` dependencies (ESMX), which would put a Spack python in the view; NetCDF `split` mode on Perlmutter, Chicoma and Frontier; `libstdc++` link path with oneAPI | E3SM-specific |
 | `metis` | `pic` variant, so the static library can be linked into Trilinos's shared libraries in Polaris's Albany environments | not yet submitted |
-| `moab` | version 5.7.0; constrains `eigen` to 3.x through 5.6.0, which does not build against Eigen 5 (C++14) | [spack-packages#6566](https://github.com/spack/spack-packages/pull/6566) (`eigen@:3`), merged 2026-09-21; [spack-packages#8073](https://github.com/spack/spack-packages/pull/8073) (5.7.0) |
+| `moab` | version 5.7.0; CMake builds from 5.6.0, with Bitbucket tag archives as the source; constrains `eigen` to 3.x through 5.6.0, which does not build against Eigen 5 (C++14). A copy of the #8073 recipe, not a subclass (see the comment in `package.py`) | [spack-packages#6566](https://github.com/spack/spack-packages/pull/6566) (`eigen@:3`), merged 2026-09-21; [spack-packages#8073](https://github.com/spack/spack-packages/pull/8073) (5.7.0, CMake) |
 | `nco` | versions 5.4.0, 5.4.1, 5.4.2 | [spack-packages#6551](https://github.com/spack/spack-packages/pull/6551) (5.4.0), merged 2026-09-21; [spack-packages#6838](https://github.com/spack/spack-packages/pull/6838) (5.4.1), merged 2026-10-05; [spack-packages#7388](https://github.com/spack/spack-packages/pull/7388) (5.4.2) |
 | `netcdf-c` | version 4.10.1; `MPI_Comm_f2c`/`MPI_Info_f2c` detection with MPICH-based MPIs | [spack-packages#6569](https://github.com/spack/spack-packages/pull/6569) |
 | `netcdf-fortran` | versions 4.6.3, 4.6.4 | [spack-packages#6568](https://github.com/spack/spack-packages/pull/6568) (adds 4.6.3 and 4.6.4), merged 2026-09-21; drop with the first `builtin` release after v2026.06.0 |
@@ -73,6 +73,9 @@ the tag it uses in its own `pins.yaml`.
 - Extend an upstream package by subclassing it, not by copying it. A change
   inside a builder is made with a builder subclass named after the build
   system in the same module.
+  The exception is a change a subclass cannot make, such as taking away a
+  variant or dependency or switching build systems: then copy the upstream
+  pull request's recipe whole, with its patches, and say so in `package.py`.
 - Every package lists `maintainers("xylar", "andrewdnolan")` plus the
   package's upstream owner.
 - A version or fix that is not E3SM-specific is submitted upstream when it is
