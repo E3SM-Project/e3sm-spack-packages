@@ -29,7 +29,7 @@ E3SM delta. Each is deleted here once the pinned `builtin` release provides it.
 | `e3sm-scorpio` | versions 1.8.2–2.0.4; lowercase Fortran modules with `cce` | [spack-packages#6571](https://github.com/spack/spack-packages/pull/6571), merged 2026-11-06 |
 | `esmf` | drops the run-time `python`/`py-pyyaml` dependencies (ESMX), which would put a Spack python in the view; NetCDF `split` mode on Perlmutter, Chicoma and Frontier; `libstdc++` link path with oneAPI | E3SM-specific |
 | `metis` | `pic` variant, so the static library can be linked into Trilinos's shared libraries in Polaris's Albany environments | not yet submitted |
-| `moab` | version 5.7.0; constrains `eigen` to 3.x through 5.6.0, which does not build against Eigen 5 (C++14) | [spack-packages#6566](https://github.com/spack/spack-packages/pull/6566) (`eigen@:3`), merged 2026-09-21; [spack-packages#8073](https://github.com/spack/spack-packages/pull/8073) (5.7.0) |
+| `moab` | version 5.7.0; CMake builds from 5.6.0, with Bitbucket tag archives as the source; constrains `eigen` to 3.x through 5.6.0, which does not build against Eigen 5 (C++14). A copy of the #8073 recipe, not a subclass (see the comment in `package.py`) | [spack-packages#6566](https://github.com/spack/spack-packages/pull/6566) (`eigen@:3`), merged 2026-09-21; [spack-packages#8073](https://github.com/spack/spack-packages/pull/8073) (5.7.0, CMake) |
 | `nco` | version 5.4.2 | [spack-packages#7388](https://github.com/spack/spack-packages/pull/7388), merged 2026-11-05 |
 | `netcdf-c` | version 4.10.1; `MPI_Comm_f2c`/`MPI_Info_f2c` detection with MPICH-based MPIs | [spack-packages#6569](https://github.com/spack/spack-packages/pull/6569), merged 2026-12-15 |
 | `parallel-netcdf` | version 1.15.0; no `-fvisibility=hidden` for Fortran, which breaks the `ifx` build | [spack-packages#6570](https://github.com/spack/spack-packages/pull/6570) |
@@ -71,6 +71,9 @@ the tag it uses in its own `pins.yaml`.
 - Extend an upstream package by subclassing it, not by copying it. A change
   inside a builder is made with a builder subclass named after the build
   system in the same module.
+  The exception is a change a subclass cannot make, such as taking away a
+  variant or dependency or switching build systems: then copy the upstream
+  pull request's recipe whole, with its patches, and say so in `package.py`.
 - Every package lists `maintainers("xylar", "andrewdnolan")` plus the
   package's upstream owner.
 - A version or fix that is not E3SM-specific is submitted upstream when it is
