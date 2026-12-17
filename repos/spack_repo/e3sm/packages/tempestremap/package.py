@@ -13,9 +13,6 @@ class Tempestremap(BuiltinTempestremap):
 
     maintainers("xylar", "andrewdnolan")
 
-    # configure runs AC_PROG_CC, so a C compiler is needed as well as C++
-    depends_on("c", type="build")
-
     # Relax tolerance for valid grid elements, needed by high resolution meshes
     # in mbtempest
     patch("grid_elements_tolerance.patch", when="@2.2.0")
