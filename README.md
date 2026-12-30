@@ -30,7 +30,7 @@ E3SM delta. Each is deleted here once the pinned `builtin` release provides it.
 | `esmf` | drops the run-time `python`/`py-pyyaml` dependencies (ESMX), which would put a Spack python in the view; NetCDF `split` mode on Perlmutter, Chicoma and Frontier; `libstdc++` link path with oneAPI | E3SM-specific |
 | `metis` | `pic` variant, so the static library can be linked into Trilinos's shared libraries in Polaris's Albany environments | not yet submitted |
 | `moab` | version 5.7.0; CMake builds from 5.6.0, with Bitbucket tag archives as the source; constrains `eigen` to 3.x through 5.6.0, which does not build against Eigen 5 (C++14). A copy of the #8073 recipe, not a subclass (see the comment in `package.py`) | [spack-packages#6566](https://github.com/spack/spack-packages/pull/6566) (`eigen@:3`), merged 2026-09-21; [spack-packages#8073](https://github.com/spack/spack-packages/pull/8073) (5.7.0, CMake) |
-| `nco` | version 5.4.2 | [spack-packages#7388](https://github.com/spack/spack-packages/pull/7388), merged 2026-11-05 |
+| `nco` | versions 5.4.2, 5.4.3 | [spack-packages#7388](https://github.com/spack/spack-packages/pull/7388) (5.4.2), merged 2026-11-05; [spack-packages#8725](https://github.com/spack/spack-packages/pull/8725) (5.4.3) |
 | `netcdf-c` | version 4.10.1; `MPI_Comm_f2c`/`MPI_Info_f2c` detection with MPICH-based MPIs | [spack-packages#6569](https://github.com/spack/spack-packages/pull/6569), merged 2026-12-15 |
 | `parallel-netcdf` | version 1.15.0; no `-fvisibility=hidden` for Fortran, which breaks the `ifx` build | [spack-packages#6570](https://github.com/spack/spack-packages/pull/6570) |
 | `parmetis` | `pic` variant, as for `metis` | not yet submitted |
